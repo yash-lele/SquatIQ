@@ -1,0 +1,6 @@
+streamlit
+mediapipe==0.10.30
+opencv-python-headless
+numpy
+pandas
+scipy

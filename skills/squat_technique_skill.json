@@ -1,0 +1,197 @@
+{
+    "skill_name": "SquatIQ Low-Bar Squat Technique Assessment",
+    "version": "1.0.0",
+    "source": {
+        "document": "Supplied squat technique reference document",
+        "scope": "Low-bar back squat",
+        "note": "Rules are derived from the supplied document. Do not silently apply them to other squat styles."
+    },
+    "allowed_statuses": [
+        "meets standard",
+        "does not meet standard",
+        "cannot assess"
+    ],
+    "assessment_principles": [
+        "Separate source criteria from computer-vision measurements.",
+        "Do not infer a technique verdict from a measurement alone.",
+        "Use cannot assess when required landmarks, objects, camera angles or context are unavailable.",
+        "Do not invent numerical thresholds that are not specified by the source.",
+        "Report estimates as estimates, not exact anatomical measurements.",
+        "Attach a source reference to every technique criterion.",
+        "A side-view recording cannot establish every criterion in the reference document."
+    ],
+    "criteria": [
+        {
+            "id": "SQ01",
+            "name": "Squat depth",
+            "source_criterion": "The hip joint must drop below the level of the top of the patella.",
+            "source_reference": "Reference page 2, Figure 2-1",
+            "side_view_assessability": "partially assessable",
+            "required_evidence": [
+                "Side-view recording",
+                "Hip joint region visible",
+                "Top of patella visible",
+                "Both anatomical reference points sufficiently clear"
+            ],
+            "current_cv_support": "MediaPipe hip and knee landmarks are only proxies. The knee landmark is not the top of the patella.",
+            "decision_guidance": "Do not issue a definitive depth verdict from hip and knee centre landmarks alone. Use cannot assess unless the anatomical reference points can be identified reliably.",
+            "measurement_unit": "relative vertical position",
+            "source_threshold": "Hip joint below top of patella"
+        },
+        {
+            "id": "SQ02",
+            "name": "Stance width and toe angle",
+            "source_criterion": "Heels approximately shoulder-width apart, with toes pointed out about 30 degrees.",
+            "source_reference": "Reference pages 19 and 32",
+            "side_view_assessability": "not reliably assessable",
+            "required_evidence": [
+                "Front or overhead view",
+                "Both feet visible"
+            ],
+            "current_cv_support": "A side-view recording does not reliably show stance width or toe angle.",
+            "decision_guidance": "Return cannot assess from a side-view recording."
+        },
+        {
+            "id": "SQ03",
+            "name": "Knee tracking",
+            "source_criterion": "Knees should be shoved out, with the thighs remaining parallel to the feet.",
+            "source_reference": "Reference pages 19–22",
+            "side_view_assessability": "not reliably assessable",
+            "required_evidence": [
+                "Front or oblique view",
+                "Knees and feet visible throughout the repetition"
+            ],
+            "current_cv_support": "The current side-view pose model cannot reliably establish medial or lateral knee tracking.",
+            "decision_guidance": "Do not label knee valgus or insufficient outward knee movement from side-view evidence."
+        },
+        {
+            "id": "SQ04",
+            "name": "Back angle at bottom",
+            "source_criterion": "The back is inclined at about 45 degrees at the bottom position, rather than vertical.",
+            "source_reference": "Reference page 21, Figure 2-13",
+            "side_view_assessability": "partially assessable",
+            "required_evidence": [
+                "Side-view recording",
+                "Shoulder and hip landmarks visible",
+                "Clear bottom position"
+            ],
+            "current_cv_support": "Estimate torso inclination from shoulder-to-hip landmarks.",
+            "decision_guidance": "Report the measured estimate and uncertainty. Do not invent a pass/fail tolerance around 45 degrees."
+        },
+        {
+            "id": "SQ05",
+            "name": "Hip drive",
+            "source_criterion": "Drive the hips straight up out of the bottom, not forward. Hip extension initiates the upward drive.",
+            "source_reference": "Reference pages 21–22",
+            "side_view_assessability": "partially assessable",
+            "required_evidence": [
+                "Side-view recording",
+                "Hip and shoulder landmarks visible",
+                "Descent, bottom and ascent identified"
+            ],
+            "current_cv_support": "Compare hip movement with upper-body movement during ascent.",
+            "decision_guidance": "Report observed movement patterns as estimates. Do not claim direct measurement of muscle activation or hip extension force."
+        },
+        {
+            "id": "SQ06",
+            "name": "Eye gaze",
+            "source_criterion": "Look down at a point on the floor approximately 4–5 feet in front of the lifter, with the chin slightly down.",
+            "source_reference": "Reference pages 22–23 and 32",
+            "side_view_assessability": "limited",
+            "required_evidence": [
+                "Clear head and neck visibility",
+                "Side-view recording",
+                "Sufficient facial detail"
+            ],
+            "current_cv_support": "Head and neck orientation may be estimated, but actual eye gaze cannot be reliably determined from the current pose landmarks.",
+            "decision_guidance": "Do not claim to know the exact eye gaze direction. Use cannot assess unless suitable visual evidence is available."
+        },
+        {
+            "id": "SQ07",
+            "name": "Bar placement",
+            "source_criterion": "The bar should sit just below the spine of the scapula, in the lowest secure position.",
+            "source_reference": "Reference pages 28–30, Figure 2-19",
+            "side_view_assessability": "limited",
+            "required_evidence": [
+                "Barbell visible",
+                "Upper back and shoulder blade region visible",
+                "Sufficient detail to identify the scapular spine"
+            ],
+            "current_cv_support": "The current pose model does not detect the barbell or scapular spine.",
+            "decision_guidance": "Do not infer bar placement from shoulder landmarks alone."
+        },
+        {
+            "id": "SQ08",
+            "name": "Bar position over midfoot",
+            "source_criterion": "The bar should remain over the middle of the foot to maintain balance.",
+            "source_reference": "Reference pages 20, 21 and 32",
+            "side_view_assessability": "potentially assessable",
+            "required_evidence": [
+                "Barbell centre or bar position detected",
+                "Foot and midfoot reference visible",
+                "Camera approximately perpendicular to the lifter"
+            ],
+            "current_cv_support": "Requires a separate barbell detection or tracking component. MediaPipe body landmarks alone are insufficient.",
+            "decision_guidance": "Only report after bar tracking is implemented and validated. Otherwise return cannot assess."
+        },
+        {
+            "id": "SQ09",
+            "name": "Foot contact",
+            "source_criterion": "The feet should remain flat on the floor in the bottom position.",
+            "source_reference": "Reference page 21, Figure 2-13",
+            "side_view_assessability": "partially assessable",
+            "required_evidence": [
+                "Heel and foot visible",
+                "Floor contact region visible",
+                "No major occlusion"
+            ],
+            "current_cv_support": "Heel and foot landmarks can provide a proxy but do not prove full plantar contact.",
+            "decision_guidance": "Report only visible heel or foot movement. Do not claim full-foot pressure or contact force."
+        },
+        {
+            "id": "SQ10",
+            "name": "Safe racking",
+            "source_criterion": "Walk forward until the bar touches the vertical parts of the rack before returning it to the hooks.",
+            "source_reference": "Reference page 32",
+            "side_view_assessability": "conditional",
+            "required_evidence": [
+                "Recording includes the rack",
+                "Barbell and rack visible",
+                "End of set recorded"
+            ],
+            "current_cv_support": "Not assessable in a cropped recording that only shows repetitions.",
+            "decision_guidance": "Return cannot assess unless the recording includes the racking sequence."
+        }
+    ],
+    "measurement_definitions": {
+        "knee_angle": {
+            "method": "2D angle between hip, knee and ankle landmarks",
+            "interpretation": "Geometric estimate, not a source-defined pass/fail threshold"
+        },
+        "torso_inclination": {
+            "method": "2D angle between shoulder-to-hip line and vertical",
+            "interpretation": "Estimate of torso inclination in the camera plane"
+        },
+        "hip_displacement": {
+            "method": "Difference in normalized hip landmark vertical coordinate",
+            "interpretation": "Image-coordinate displacement, not physical distance"
+        },
+        "rep_duration": {
+            "method": "End timestamp minus start timestamp",
+            "interpretation": "Depends on correct repetition segmentation"
+        }
+    },
+    "output_schema": {
+        "rep_number": "integer",
+        "criterion_id": "string",
+        "criterion_name": "string",
+        "status": "meets standard | does not meet standard | cannot assess",
+        "source_reference": "string",
+        "timestamp_sec": "number or null",
+        "measurement": "object or null",
+        "observation": "string",
+        "feedback": "string",
+        "confidence": "high | medium | low",
+        "limitations": "string"
+    }
+}
