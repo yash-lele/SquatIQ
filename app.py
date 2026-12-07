@@ -522,11 +522,11 @@ else:
 
             with st.spinner("Generating evidence-based findings..."):
 
-                # Hip-drive analyzer has not yet been modularized.
-                # Pass None until that module is implemented.
+               # Generate technique findings using movement measurements
+                # and the available hip-drive evidence.
 
                 report, findings_df = build_assessment(
-                skill_path="SquatIQ/skills/squat_technique_skill.json",
+                skill_path=str(SKILL_PATH),
                 rep_segments_df=rep_segments_df,
                 rep_metrics_df=rep_metrics_df,
                 hip_drive_df=hip_drive_df
