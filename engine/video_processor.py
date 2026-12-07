@@ -33,7 +33,7 @@ def process_video(video_path, model_path, visibility_threshold=0.60):
     records = []
     frames_processed = 0
     frames_with_pose = 0
-
+    previous_timestamp = -1
     try:
         while True:
             success, frame = cap.read()
@@ -42,6 +42,8 @@ def process_video(video_path, model_path, visibility_threshold=0.60):
                 break
 
             timestamp_ms = int(round(frames_processed * 1000 / fps))
+            timestamp_ms = max(timestamp_ms, previous_timestamp + 1)
+            previous_timestamp = timestamp_ms
 
             frame_records = estimator.process_frame(
                 frame_bgr=frame,
